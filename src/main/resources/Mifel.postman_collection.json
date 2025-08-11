@@ -1,0 +1,225 @@
+{
+	"info": {
+		"_postman_id": "4f48c436-9a22-4387-968a-d81697710081",
+		"name": "Mifel",
+		"description": "StartFragment\n\nEsta colección contiene todos los endpoints implementados en el proyecto **Prueba Mifel**, que incluye:\n\n1. **🔑 Autenticación y Autorización**\n    \n    - Registro y login de usuarios usando **Spring Boot Security**.\n        \n    - Contraseñas almacenadas de forma segura con **BCrypt**.\n        \n    - Roles y permisos configurados en base de datos (tablas `TBRoles` y `TBUsuarios`).\n        \n    - Seguridad basada en **JWT (JSON Web Token)** para peticiones autenticadas.\n        \n    - Permisos diferenciados según rol del usuario.\n        \n2. **📦 Gestión de Items**\n    \n    - CRUD básico para la tabla `TBItems`.\n        \n    - Búsqueda y filtrado por nombre o categoría.\n        \n    - Paginación y ordenamiento.\n        \n3. **🌐 Consumo de API externa (PokeAPI)**\n    \n    - Endpoint que consume `https://pokeapi.co/api/v2/pokemon/ditto`.\n        \n    - Respuesta entregada en formato JSON, directamente desde el servicio externo.\n        \n4. **🔐 Servicio de cifrado híbrido AES/CBC/PKCS5Padding + RSA**\n    \n    - **AES/CBC/PKCS5Padding** para cifrado simétrico del mensaje.\n        \n    - **RSA-OAEP** para cifrar la clave AES con una **llave pública**.\n        \n\nEndFragment\n\nStartFragment\n\n### **⚙️ Requisitos de uso**\n\n- **Token JWT** requerido en endpoints protegidos.\n    \n- Autenticación vía `Authorization: Bearer` en cabeceras.\n    \n\nEndFragment",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "23721335"
+	},
+	"item": [
+		{
+			"name": "Items",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"CETES\",\r\n    \"categoria\": \"Inversiones\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/items",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"items"
+					]
+				},
+				"description": "Peticion que te permite obtener los datos de mis tabla items, el cual se reliza filtrado segun los datos que se pasen o devulve todo si los campos vienen vacios"
+			},
+			"response": []
+		},
+		{
+			"name": "RegistrarUsuarios",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"nombre\": \"Alexis\",\r\n  \"apellidoP\": \"Estrada\",\r\n  \"apellidoM\": \"Evangelista\",\r\n  \"correo\": \"alexis@mifel.com\",\r\n  \"contrasena\": \"admin123\",\r\n  \"idRol\": 1\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/auth/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"auth",
+						"register"
+					]
+				},
+				"description": "Nos permite relizar el regiustro de usuarios"
+			},
+			"response": []
+		},
+		{
+			"name": "Login",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const response = pm.response.text();\r",
+							"\r",
+							"if (response ) {\r",
+							"   \r",
+							"    pm.environment.set(\"Token\", response);\r",
+							"    \r",
+							"    \r",
+							"    console.log(\"Token guardado: \" + pm.environment.get(\"Token\"));\r",
+							"} else {\r",
+							"    console.log(\"No se encontró el token en la respuesta.\");\r",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"correo\": \"alexis@mifel.com\",\r\n    \"contrasena\": \"admin123\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"auth",
+						"login"
+					]
+				},
+				"description": "Nos permite obtener el token para poder acceder a los recursos"
+			},
+			"response": []
+		},
+		{
+			"name": "Poke Api",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbGV4aXNAbWlmZWwuY29tIiwiaWF0IjoxNzU0OTAyMjg2LCJleHAiOjE3NTQ5MDU4ODZ9.sv7l9w6zuIcRHoQGCqronU_V2Ojm0fwEKsGRh0tH7r4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"correo\": \"alexis@mifel.com\",\r\n    \"contraseña\": \"admin123\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/pokeapi",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"pokeapi"
+					]
+				},
+				"description": "Nos permite relizar la peticion a Poke Api y nos la da en formato Json"
+			},
+			"response": []
+		},
+		{
+			"name": "Cifrado",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const response = pm.response.text();\r",
+							"\r",
+							"// Verifica si la respuesta contiene un token\r",
+							"if (response) {\r",
+							"\r",
+							"    pm.environment.set(\"TextoCifrado\", response);\r",
+							"\r",
+							"    console.log(\"Texto cifrado: \" + pm.environment.get(\"TextoCifrado\"));\r",
+							"} else {\r",
+							"    console.log(\"No se encontró el texto en la respuesta.\");\r",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{Token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"texto\": \"hola\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/cifrado/cifrar",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"cifrado",
+						"cifrar"
+					]
+				},
+				"description": "Nos permite cifrar el texto que proporcionemos mediante un **cifrado híbrido ES/CBC/PKCS5Padding + RSA**\n\n1. **AES/CBC/PKCS5Padding** para cifrado simétrico del mensaje.\n    \n2. **RSA-OAEP** para cifrar la clave AES con una **llave pública**."
+			},
+			"response": []
+		}
+	]
+}
