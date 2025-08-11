@@ -61,4 +61,5 @@ mvn spring-boot:run
 
 📦 Colección Postman
 Incluye una colección con todos los endpoints listos para probar, con ejemplos de petición y respuesta.
+Se encuentra dentro de resources
 
